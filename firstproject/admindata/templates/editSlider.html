@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>edit user</title>
+</head>
+
+<body>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label>Slider Title</label>
+        <input type="text" name="slider_title" value="{{ user1.slider_title }}"><br><br>
+
+        <label>Slider Contain</label>
+        <input type="text" name="slider_contain" value="{{ user1.slider_contain }}"><br><br>
+
+        {% if user1.slider_file %}
+        <img src="/media/{{ user1.slider_file }}" height="100">
+        {% endif %}
+
+        <button type="submit">Update</button>
+    </form>
+    
+</body>
+
+</html>
